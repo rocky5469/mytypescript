@@ -1,0 +1,5530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="description"
+    content="Interactive TypeScript + Vue.js learning guide with easy and complex examples."
+  />
+
+  <title>TypeScript + Vue.js Interactive Learning Guide</title>
+
+  <style>
+    /* =========================================================
+       RESET
+    ========================================================= */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      background: #f5f7fb;
+      color: #1f2937;
+      line-height: 1.6;
+
+      transition:
+        background 0.3s ease,
+        color 0.3s ease;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* =========================================================
+       DARK MODE
+    ========================================================= */
+
+    body.dark {
+      background: #0f172a;
+      color: #e5e7eb;
+    }
+
+    body.dark .intro,
+    body.dark .topic,
+    body.dark .search-panel,
+    body.dark .cheat-sheet {
+      background: #1e293b;
+      color: #e5e7eb;
+    }
+
+    body.dark .topic-header,
+    body.dark .code-title,
+    body.dark .explanation {
+      border-color: #334155;
+    }
+
+    body.dark .topic-header p {
+      color: #94a3b8;
+    }
+
+    body.dark .explanation {
+      background: #172033;
+    }
+
+    body.dark .rule div {
+      background: #263449;
+    }
+
+    body.dark .search-box {
+      background: #1e293b;
+      border-color: #475569;
+      color: white;
+    }
+
+    body.dark .cheat-card {
+      background: #263449;
+      border-color: #475569;
+    }
+
+    /* =========================================================
+       HEADER
+    ========================================================= */
+
+    header {
+      background:
+        radial-gradient(
+          circle at top right,
+          rgba(255, 255, 255, 0.18),
+          transparent 30%
+        ),
+        linear-gradient(
+          135deg,
+          #42b883,
+          #35495e
+        );
+
+      color: white;
+      padding: 55px 20px 65px;
+    }
+
+    header .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    header h1 {
+      font-size: clamp(34px, 5vw, 48px);
+      margin: 0 0 10px;
+      line-height: 1.1;
+    }
+
+    header p {
+      font-size: 18px;
+      max-width: 850px;
+      opacity: 0.95;
+      margin-bottom: 25px;
+    }
+
+    .header-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .header-badge {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      backdrop-filter: blur(8px);
+    }
+
+    .theme-toggle {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.12);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* =========================================================
+       GENERAL CONTAINER
+    ========================================================= */
+
+    .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    /* =========================================================
+       SEARCH PANEL
+    ========================================================= */
+
+    .search-panel {
+      background: white;
+      padding: 20px;
+      border-radius: 14px;
+      margin-top: -25px;
+      position: relative;
+      z-index: 5;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .search-wrapper {
+      flex: 1;
+      min-width: 250px;
+      position: relative;
+    }
+
+    .search-wrapper span {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+    }
+
+    .search-box {
+      width: 100%;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 12px 15px 12px 42px;
+      outline: none;
+      background: white;
+      color: #111827;
+    }
+
+    .search-box:focus {
+      border-color: #42b883;
+      box-shadow: 0 0 0 3px rgba(66, 184, 131, 0.15);
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar button {
+      border: 1px solid #d1d5db;
+      background: white;
+      padding: 10px 13px;
+      border-radius: 9px;
+      color: #374151;
+    }
+
+    .toolbar button:hover {
+      border-color: #42b883;
+      color: #15803d;
+    }
+
+    body.dark .toolbar button {
+      background: #263449;
+      color: #e5e7eb;
+      border-color: #475569;
+    }
+
+    /* =========================================================
+       PROGRESS
+    ========================================================= */
+
+    .progress-container {
+      margin-top: 15px;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: #6b7280;
+    }
+
+    body.dark .progress-info {
+      color: #94a3b8;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    body.dark .progress-bar {
+      background: #334155;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(
+        90deg,
+        #42b883,
+        #22c55e
+      );
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    /* =========================================================
+       INTRO
+    ========================================================= */
+
+    .intro {
+      background: white;
+      padding: 25px;
+      border-radius: 14px;
+      margin: 30px 0;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .intro h2 {
+      margin-top: 0;
+    }
+
+    .rule {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .rule div {
+      padding: 15px;
+      border-radius: 8px;
+      background: #f1f5f9;
+    }
+
+    .rule strong {
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .important {
+      background: #ecfdf5;
+      border-left: 4px solid #10b981;
+      padding: 13px 15px;
+      margin-top: 15px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .warning {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      padding: 13px 15px;
+      margin-top: 15px;
+      border-radius: 0 8px 8px 0;
+    }
+
+    body.dark .important {
+      background: #063b2a;
+    }
+
+    body.dark .warning {
+      background: #422006;
+    }
+
+    /* =========================================================
+       LEARNING PATH
+    ========================================================= */
+
+    .learning-path {
+      background: #111827;
+      color: white;
+      padding: 30px;
+      border-radius: 14px;
+      margin-bottom: 35px;
+    }
+
+    .learning-path h2 {
+      margin-top: 0;
+    }
+
+    .learning-path ol {
+      padding-left: 25px;
+      columns: 2;
+    }
+
+    .learning-path li {
+      margin-bottom: 10px;
+      break-inside: avoid;
+    }
+
+    .learning-path a {
+      color: #86efac;
+      text-decoration: none;
+    }
+
+    .learning-path a:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================================
+       TOPIC
+    ========================================================= */
+
+    .topic {
+      background: white;
+      margin-bottom: 35px;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+
+      scroll-margin-top: 20px;
+    }
+
+    .topic.hidden {
+      display: none;
+    }
+
+    .topic-header {
+      padding: 22px 25px;
+      border-bottom: 1px solid #e5e7eb;
+      position: relative;
+    }
+
+    .topic-header h2 {
+      margin: 0 0 5px;
+      color: #111827;
+    }
+
+    body.dark .topic-header h2 {
+      color: #f8fafc;
+    }
+
+    .topic-header p {
+      margin: 0;
+      color: #6b7280;
+    }
+
+    .topic-number {
+      color: #42b883;
+      font-weight: 800;
+    }
+
+    /* =========================================================
+       DIFFICULTY
+    ========================================================= */
+
+    .difficulty {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 9px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .difficulty.medium {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .difficulty.hard {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* =========================================================
+       EXAMPLE HEADER
+    ========================================================= */
+
+    .example-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 14px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    body.dark .example-header {
+      background: #263449;
+      border-color: #334155;
+    }
+
+    .example-title {
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .easy-label {
+      color: #15803d;
+    }
+
+    .complex-label {
+      color: #dc2626;
+    }
+
+    .example-description {
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    body.dark .example-description {
+      color: #94a3b8;
+    }
+
+    /* =========================================================
+       COMPARISON
+    ========================================================= */
+
+    .comparison {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .code-column {
+      min-width: 0;
+    }
+
+    .code-column:first-child {
+      border-right: 1px solid #e5e7eb;
+    }
+
+    body.dark .code-column:first-child {
+      border-color: #334155;
+    }
+
+    .code-title {
+      padding: 11px 18px;
+      font-weight: bold;
+      border-bottom: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    body.dark .code-title {
+      border-color: #334155;
+    }
+
+    .js-title {
+      background: #fff7ed;
+      color: #c2410c;
+    }
+
+    .ts-title {
+      background: #eff6ff;
+      color: #1d4ed8;
+    }
+
+    body.dark .js-title {
+      background: #431407;
+      color: #fdba74;
+    }
+
+    body.dark .ts-title {
+      background: #172554;
+      color: #93c5fd;
+    }
+
+    /* =========================================================
+       CODE
+    ========================================================= */
+
+    .code-wrapper {
+      position: relative;
+    }
+
+    pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+      background: #111827;
+      color: #e5e7eb;
+      min-height: 200px;
+      max-height: 500px;
+    }
+
+    code {
+      font-family:
+        "Fira Code",
+        Consolas,
+        Monaco,
+        monospace;
+
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .copy-btn {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+
+      background: #374151;
+      color: #e5e7eb;
+
+      border: 1px solid #4b5563;
+      border-radius: 7px;
+
+      padding: 5px 9px;
+      font-size: 11px;
+    }
+
+    .copy-btn:hover {
+      background: #4b5563;
+    }
+
+    .copy-btn.copied {
+      background: #16a34a;
+      border-color: #16a34a;
+    }
+
+    /* =========================================================
+       EXPLANATION
+    ========================================================= */
+
+    .explanation {
+      padding: 20px 25px;
+      background: #fafafa;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    .explanation h3 {
+      margin-top: 0;
+    }
+
+    .explanation p:last-child {
+      margin-bottom: 0;
+    }
+
+    .explanation code {
+      background: #e5e7eb;
+      color: #111827;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    body.dark .explanation code {
+      background: #334155;
+      color: #f8fafc;
+    }
+
+    .explanation pre {
+      margin: 15px 0;
+      min-height: auto;
+    }
+
+    /* =========================================================
+       EXAMPLE SEPARATOR
+    ========================================================= */
+
+    .example {
+      border-bottom: 1px solid #e5e7eb;
+    }
+
+    body.dark .example {
+      border-color: #334155;
+    }
+
+    .example:last-child {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       COLLAPSE
+    ========================================================= */
+
+    .collapse-btn {
+      background: transparent;
+      border: 1px solid #d1d5db;
+      color: #4b5563;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+    }
+
+    body.dark .collapse-btn {
+      border-color: #475569;
+      color: #cbd5e1;
+    }
+
+    .topic.collapsed .example-content {
+      display: none;
+    }
+
+    /* =========================================================
+       CHEAT SHEET
+    ========================================================= */
+
+    .cheat-sheet {
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    .cheat-sheet h2 {
+      margin-top: 0;
+    }
+
+    .cheat-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(
+          auto-fit,
+          minmax(220px, 1fr)
+        );
+
+      gap: 15px;
+    }
+
+    .cheat-card {
+      border: 1px solid #e5e7eb;
+      padding: 15px;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .cheat-card strong {
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .cheat-card code {
+      color: #166534;
+    }
+
+    body.dark .cheat-card code {
+      color: #86efac;
+    }
+
+    /* =========================================================
+       NO RESULTS
+    ========================================================= */
+
+    .no-results {
+      display: none;
+      text-align: center;
+      background: white;
+      padding: 50px 20px;
+      border-radius: 14px;
+      margin-bottom: 35px;
+    }
+
+    body.dark .no-results {
+      background: #1e293b;
+    }
+
+    .no-results.show {
+      display: block;
+    }
+
+    /* =========================================================
+       FOOTER
+    ========================================================= */
+
+    .footer {
+      text-align: center;
+      padding: 40px;
+      color: #6b7280;
+    }
+
+    /* =========================================================
+       BACK TO TOP
+    ========================================================= */
+
+    .back-top {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+
+      width: 45px;
+      height: 45px;
+
+      border: none;
+      border-radius: 50%;
+
+      background: #42b883;
+      color: white;
+
+      font-size: 20px;
+
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+
+      opacity: 0;
+      visibility: hidden;
+
+      transition:
+        opacity 0.3s ease,
+        visibility 0.3s ease,
+        transform 0.3s ease;
+
+      z-index: 20;
+    }
+
+    .back-top.visible {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .back-top:hover {
+      transform: translateY(-3px);
+    }
+
+    /* =========================================================
+       MOBILE
+    ========================================================= */
+
+    @media (max-width: 800px) {
+
+      .header-top {
+        flex-direction: column;
+      }
+
+      .theme-toggle {
+        align-self: flex-start;
+      }
+
+      .comparison {
+        grid-template-columns: 1fr;
+      }
+
+      .code-column:first-child {
+        border-right: none;
+        border-bottom: 1px solid #e5e7eb;
+      }
+
+      body.dark .code-column:first-child {
+        border-bottom-color: #334155;
+      }
+
+      .rule {
+        grid-template-columns: 1fr;
+      }
+
+      .learning-path ol {
+        columns: 1;
+      }
+
+      .example-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      pre {
+        max-height: 450px;
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      header {
+        padding: 40px 15px 50px;
+      }
+
+      .container {
+        padding-left: 15px;
+        padding-right: 15px;
+      }
+
+      .intro,
+      .cheat-sheet {
+        padding: 20px;
+      }
+
+      .topic-header {
+        padding: 18px;
+      }
+
+      .explanation {
+        padding: 18px;
+      }
+
+      pre {
+        padding: 15px;
+      }
+
+      code {
+        font-size: 12px;
+      }
+
+      .search-panel {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+
+<header id="top">
+
+  <div class="container">
+
+    <div class="header-top">
+
+      <div>
+
+        <h1>
+          TypeScript + Vue.js
+        </h1>
+
+        <p>
+          An interactive JavaScript → TypeScript learning guide
+          for Vue developers. Every topic contains an easy example
+          and a more realistic complex example.
+        </p>
+
+        <div class="header-badges">
+
+          <span class="header-badge">
+            12 Topics
+          </span>
+
+          <span class="header-badge">
+            24 Examples
+          </span>
+
+          <span class="header-badge">
+            JavaScript → TypeScript
+          </span>
+
+          <span class="header-badge">
+            Vue 3
+          </span>
+
+          <span class="header-badge">
+            Type-Safe Patterns
+          </span>
+
+        </div>
+
+      </div>
+
+      <button
+        class="theme-toggle"
+        id="themeToggle"
+        type="button"
+      >
+        🌙 Dark Mode
+      </button>
+
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =========================================================
+     MAIN
+========================================================= -->
+
+<main class="container">
+
+
+  <!-- SEARCH -->
+
+  <section class="search-panel">
+
+    <div class="search-wrapper">
+
+      <span>🔍</span>
+
+      <input
+        type="search"
+        id="searchBox"
+        class="search-box"
+        placeholder="Search topics, props, ref, generics..."
+        aria-label="Search topics"
+      />
+
+    </div>
+
+    <div class="toolbar">
+
+      <button
+        type="button"
+        id="expandAll"
+      >
+        Expand All
+      </button>
+
+      <button
+        type="button"
+        id="collapseAll"
+      >
+        Collapse All
+      </button>
+
+      <button
+        type="button"
+        id="clearSearch"
+      >
+        Clear Search
+      </button>
+
+    </div>
+
+    <div class="progress-container">
+
+      <div class="progress-info">
+
+        <span>
+          Learning progress
+        </span>
+
+        <span id="progressText">
+          0 / 12 topics
+        </span>
+
+      </div>
+
+      <div class="progress-bar">
+
+        <div
+          class="progress-fill"
+          id="progressFill"
+        ></div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- INTRO -->
+
+  <section class="intro">
+
+    <h2>
+      How to use this guide
+    </h2>
+
+    <p>
+      The goal is not to memorize TypeScript syntax.
+      Instead, look at what TypeScript adds to the Vue code
+      you already understand.
+    </p>
+
+    <div class="rule">
+
+      <div>
+
+        <strong>
+          JavaScript
+        </strong>
+
+        Vue mostly discovers problems when your application
+        actually runs.
+
+      </div>
+
+      <div>
+
+        <strong>
+          TypeScript
+        </strong>
+
+        Your editor and TypeScript compiler can detect many
+        mistakes before the application runs.
+
+      </div>
+
+    </div>
+
+    <div class="important">
+
+      <strong>
+        Mental model:
+      </strong>
+
+      TypeScript does not replace Vue.
+
+      It describes the data flowing through your Vue application.
+
+    </div>
+
+  </section>
+
+
+  <!-- LEARNING PATH -->
+
+  <section class="learning-path">
+
+    <h2>
+      Recommended Learning Path
+    </h2>
+
+    <ol>
+
+      <li>
+        <a href="#topic-1">
+          Variables and function parameters
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-2">
+          Vue ref()
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-3">
+          Objects and interfaces
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-4">
+          Arrays of typed objects
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-5">
+          Component props
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-6">
+          Component events
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-7">
+          Computed properties
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-8">
+          Union types
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-9">
+          API response types
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-10">
+          Generic functions
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-11">
+          Typed Vue composables
+        </a>
+      </li>
+
+      <li>
+        <a href="#topic-12">
+          Optional props
+        </a>
+      </li>
+
+    </ol>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 1
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-1"
+    data-search="variables function parameters string number return types"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty">
+        EASY → COMPLEX
+      </span>
+
+      <h2>
+        <span class="topic-number">1.</span>
+        Variables and Function Parameters
+      </h2>
+
+      <p>
+        Start with ordinary TypeScript before connecting
+        it to Vue.
+      </p>
+
+      <button
+        class="collapse-btn"
+        type="button"
+      >
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              Basic variable and function typing
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>let age = 25;
+
+function greet(name) {
+  return "Hello " + name;
+}
+
+console.log(greet("Rahul"));</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>let age: number = 25;
+
+function greet(name: string): string {
+  return "Hello " + name;
+}
+
+console.log(greet("Rahul"));</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What changed?
+          </h3>
+
+          <p>
+            TypeScript tells us that <code>age</code> must
+            contain a number.
+          </p>
+
+          <p>
+            It also says that <code>name</code> must be a
+            string and the function returns a string.
+          </p>
+
+          <div class="important">
+
+            <strong>
+              Remember:
+            </strong>
+
+            <code>name: string</code> means
+            "name must be a string".
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Optional parameters, default values and typed return values
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>function createUser(
+  name,
+  age,
+  role = "user"
+) {
+  return {
+    name,
+    age,
+    role
+  };
+}
+
+const user = createUser(
+  "Rahul",
+  25,
+  "admin"
+);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>type Role = "user" | "admin";
+
+interface User {
+  name: string;
+  age: number;
+  role: Role;
+}
+
+function createUser(
+  name: string,
+  age: number,
+  role: Role = "user"
+): User {
+  return {
+    name,
+    age,
+    role
+  };
+}
+
+const user = createUser(
+  "Rahul",
+  25,
+  "admin"
+);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Why is this more useful?
+          </h3>
+
+          <p>
+            The function now describes exactly what it accepts
+            and exactly what it returns.
+          </p>
+
+          <p>
+            The <code>Role</code> union also prevents invalid
+            values such as <code>"superadmin"</code>.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 2
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-2"
+    data-search="vue ref reactive state number string object nullable"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty">
+        EASY → COMPLEX
+      </span>
+
+      <h2>
+        <span class="topic-number">2.</span>
+        Vue ref()
+      </h2>
+
+      <p>
+        One of the most important TypeScript concepts in Vue.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              A simple numeric counter
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup&gt;
+import { ref } from "vue";
+
+const count = ref(0);
+
+function increase() {
+  count.value++;
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="increase"&gt;
+    {{ count }}
+  &lt;/button&gt;
+&lt;/template&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+
+const count = ref&lt;number&gt;(0);
+
+function increase(): void {
+  count.value++;
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;button @click="increase"&gt;
+    {{ count }}
+  &lt;/button&gt;
+&lt;/template&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What does ref&lt;number&gt; mean?
+          </h3>
+
+          <pre><code>ref&lt;number&gt;(0)</code></pre>
+
+          <p>
+            This means that the ref contains a number.
+          </p>
+
+          <div class="important">
+
+            TypeScript can usually infer this automatically.
+
+            <br><br>
+
+            <code>ref(0)</code> is already inferred as
+            <code>Ref&lt;number&gt;</code>.
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Nullable object state
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup&gt;
+import { ref } from "vue";
+
+const user = ref(null);
+
+async function loadUser() {
+  const response =
+    await fetch("/api/user");
+
+  user.value =
+    await response.json();
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-if="user"&gt;
+    {{ user.name }}
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup lang="ts"&gt;
+import { ref } from "vue";
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+const user =
+  ref&lt;User | null&gt;(null);
+
+async function loadUser(): Promise&lt;void&gt; {
+  const response =
+    await fetch("/api/user");
+
+  user.value =
+    await response.json() as User;
+}
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;div v-if="user"&gt;
+    {{ user.name }}
+  &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Why <code>User | null</code>?
+          </h3>
+
+          <p>
+            Before the API request finishes, there is no user.
+          </p>
+
+          <p>
+            Therefore the state has two possible values:
+          </p>
+
+          <pre><code>User | null</code></pre>
+
+          <p>
+            This is an extremely common pattern in real Vue
+            applications.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 3
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-3"
+    data-search="objects interface interfaces nested object user"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty">
+        EASY → COMPLEX
+      </span>
+
+      <h2>
+        <span class="topic-number">3.</span>
+        Objects and Interfaces
+      </h2>
+
+      <p>
+        Interfaces describe the shape of your application data.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              Basic User interface
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const user = {
+  name: "Rahul",
+  age: 25,
+  email: "rahul@example.com"
+};
+
+console.log(user.name);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>interface User {
+  name: string;
+  age: number;
+  email: string;
+}
+
+const user: User = {
+  name: "Rahul",
+  age: 25,
+  email: "rahul@example.com"
+};
+
+console.log(user.name);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Why use an interface?
+          </h3>
+
+          <p>
+            An interface describes the shape of an object.
+          </p>
+
+          <p>
+            TypeScript now knows that a User needs
+            <code>name</code>, <code>age</code> and
+            <code>email</code>.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Nested interfaces
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const user = {
+  id: 1,
+
+  profile: {
+    name: "Rahul",
+    email: "rahul@example.com"
+  },
+
+  address: {
+    city: "Bangalore",
+    country: "India"
+  }
+};
+
+console.log(user.profile.name);
+console.log(user.address.city);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>interface Profile {
+  name: string;
+  email: string;
+}
+
+interface Address {
+  city: string;
+  country: string;
+}
+
+interface User {
+  id: number;
+  profile: Profile;
+  address: Address;
+}
+
+const user: User = {
+  id: 1,
+
+  profile: {
+    name: "Rahul",
+    email: "rahul@example.com"
+  },
+
+  address: {
+    city: "Bangalore",
+    country: "India"
+  }
+};
+
+console.log(user.profile.name);
+console.log(user.address.city);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Why split the interfaces?
+          </h3>
+
+          <p>
+            Large Vue applications often contain nested data.
+            Separate interfaces keep the types reusable.
+          </p>
+
+          <div class="important">
+
+            <code>Profile</code> describes profile data.
+
+            <br>
+
+            <code>Address</code> describes address data.
+
+            <br>
+
+            <code>User</code> combines both.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 4
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-4"
+    data-search="arrays objects user[] v-for map filter list"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty medium">
+        INTERMEDIATE
+      </span>
+
+      <h2>
+        <span class="topic-number">4.</span>
+        Arrays of Objects
+      </h2>
+
+      <p>
+        A pattern you will use constantly when rendering Vue lists.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              Basic User[]
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const users = [
+  {
+    id: 1,
+    name: "Rahul"
+  },
+  {
+    id: 2,
+    name: "Priya"
+  }
+];</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>interface User {
+  id: number;
+  name: string;
+}
+
+const users: User[] = [
+  {
+    id: 1,
+    name: "Rahul"
+  },
+  {
+    id: 2,
+    name: "Priya"
+  }
+];</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What does User[] mean?
+          </h3>
+
+          <pre><code>User[] = an array containing User objects</code></pre>
+
+          <p>
+            This is particularly useful with
+            <code>v-for</code>.
+          </p>
+
+          <pre><code>&lt;li
+  v-for="user in users"
+  :key="user.id"
+&gt;
+  {{ user.name }}
+&lt;/li&gt;</code></pre>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Typed filtering and transformation
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const users = [
+  { id: 1, name: "Rahul", age: 25 },
+  { id: 2, name: "Priya", age: 17 },
+  { id: 3, name: "Arjun", age: 30 }
+];
+
+const adults = users
+  .filter(user => user.age >= 18)
+  .map(user => user.name);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>interface User {
+  id: number;
+  name: string;
+  age: number;
+}
+
+const users: User[] = [
+  { id: 1, name: "Rahul", age: 25 },
+  { id: 2, name: "Priya", age: 17 },
+  { id: 3, name: "Arjun", age: 30 }
+];
+
+const adults: User[] =
+  users.filter(
+    (user: User) => user.age >= 18
+  );
+
+const names: string[] =
+  adults.map(
+    (user: User) => user.name
+  );</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What does TypeScript protect?
+          </h3>
+
+          <p>
+            TypeScript knows that <code>user.age</code> is a
+            number and <code>user.name</code> is a string.
+          </p>
+
+          <p>
+            This becomes particularly valuable when arrays contain
+            complex objects from an API.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 5
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-5"
+    data-search="props defineProps component parent child user optional union defaults"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty medium">
+        INTERMEDIATE
+      </span>
+
+      <h2>
+        <span class="topic-number">5.</span>
+        Component Props
+      </h2>
+
+      <p>
+        Props send data from a parent component to a child component.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              Simple string and number props
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup&gt;
+
+const props = defineProps({
+  name: String,
+  age: Number
+});
+
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p&gt;
+    {{ props.name }} -
+    {{ props.age }}
+  &lt;/p&gt;
+&lt;/template&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup lang="ts"&gt;
+
+interface Props {
+  name: string;
+  age: number;
+}
+
+const props =
+  defineProps&lt;Props&gt;();
+
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;p&gt;
+    {{ props.name }} -
+    {{ props.age }}
+  &lt;/p&gt;
+&lt;/template&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Parent → Child
+          </h3>
+
+          <pre><code>&lt;UserCard
+  name="Rahul"
+  :age="25"
+/&gt;</code></pre>
+
+          <p>
+            TypeScript knows that <code>name</code> is a string
+            and <code>age</code> is a number.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Nested object, optional values, unions and defaults
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup&gt;
+
+const props = defineProps({
+  user: {
+    type: Object,
+    required: true
+  },
+
+  showEmail: {
+    type: Boolean,
+    default: false
+  },
+
+  role: {
+    type: String,
+    default: "user"
+  }
+});
+
+&lt;/script&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup lang="ts"&gt;
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+interface Props {
+  user: User;
+  showEmail?: boolean;
+  role?: "user" | "admin" | "manager";
+}
+
+const props = withDefaults(
+  defineProps&lt;Props&gt;(),
+  {
+    showEmail: false,
+    role: "user"
+  }
+);
+
+&lt;/script&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Why is this useful?
+          </h3>
+
+          <ul>
+
+            <li>
+              <code>User</code> describes the nested object.
+            </li>
+
+            <li>
+              <code>showEmail?</code> makes the prop optional.
+            </li>
+
+            <li>
+              <code>role</code> only accepts known values.
+            </li>
+
+            <li>
+              <code>withDefaults()</code> supplies default values.
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 6
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-6"
+    data-search="events defineEmits emit child parent submit update delete payload"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty medium">
+        INTERMEDIATE
+      </span>
+
+      <h2>
+        <span class="topic-number">6.</span>
+        Component Events
+      </h2>
+
+      <p>
+        Events allow a child component to send information back to its parent.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              One event with a string payload
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup&gt;
+
+const emit = defineEmits([
+  "submit"
+]);
+
+function submitName() {
+  emit("submit", "Rahul");
+}
+
+&lt;/script&gt;
+
+&lt;template&gt;
+
+  &lt;button @click="submitName"&gt;
+    Submit
+  &lt;/button&gt;
+
+&lt;/template&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup lang="ts"&gt;
+
+const emit = defineEmits&lt;{
+  submit: [name: string]
+}&gt;();
+
+function submitName(): void {
+  emit("submit", "Rahul");
+}
+
+&lt;/script&gt;
+
+&lt;template&gt;
+
+  &lt;button @click="submitName"&gt;
+    Submit
+  &lt;/button&gt;
+
+&lt;/template&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Understand this carefully
+          </h3>
+
+          <pre><code>submit: [name: string]</code></pre>
+
+          <p>
+            The event is called <code>submit</code> and it expects
+            one string argument.
+          </p>
+
+          <pre><code>emit("submit", "Rahul"); // ✅
+
+emit("submit", 100);     // ❌</code></pre>
+
+          <div class="important">
+
+            Props:
+            <strong>Parent → Child</strong>
+
+            <br><br>
+
+            Events:
+            <strong>Child → Parent</strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Multiple typed events
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup&gt;
+
+const emit = defineEmits([
+  "save",
+  "delete",
+  "cancel"
+]);
+
+function saveUser() {
+  emit("save", {
+    id: 1,
+    name: "Rahul"
+  });
+}
+
+function deleteUser() {
+  emit("delete", 1);
+}
+
+function cancel() {
+  emit("cancel");
+}
+
+&lt;/script&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>&lt;script setup lang="ts"&gt;
+
+interface User {
+  id: number;
+  name: string;
+}
+
+const emit = defineEmits&lt;{
+  save: [user: User];
+  delete: [id: number];
+  cancel: [];
+}&gt;();
+
+function saveUser(): void {
+  emit("save", {
+    id: 1,
+    name: "Rahul"
+  });
+}
+
+function deleteUser(): void {
+  emit("delete", 1);
+}
+
+function cancel(): void {
+  emit("cancel");
+}
+
+&lt;/script&gt;</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Why is this powerful?
+          </h3>
+
+          <p>
+            Every event has its own payload definition.
+          </p>
+
+          <ul>
+
+            <li>
+              <code>save</code> requires a User.
+            </li>
+
+            <li>
+              <code>delete</code> requires a number.
+            </li>
+
+            <li>
+              <code>cancel</code> accepts no arguments.
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 7
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-7"
+    data-search="computed computed properties ref calculation filtering typed"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty medium">
+        INTERMEDIATE
+      </span>
+
+      <h2>
+        <span class="topic-number">7.</span>
+        Computed Properties
+      </h2>
+
+      <p>
+        TypeScript understands the type produced by computed values.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              Simple number calculation
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>import {
+  ref,
+  computed
+} from "vue";
+
+const price = ref(100);
+const quantity = ref(2);
+
+const total = computed(() => {
+  return price.value *
+    quantity.value;
+});</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>import {
+  ref,
+  computed
+} from "vue";
+
+const price = ref&lt;number&gt;(100);
+const quantity = ref&lt;number&gt;(2);
+
+const total = computed&lt;number&gt;(() => {
+  return price.value *
+    quantity.value;
+});</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            TypeScript can infer this
+          </h3>
+
+          <p>
+            You normally don't need to explicitly write
+            <code>computed&lt;number&gt;</code>.
+          </p>
+
+          <pre><code>const total = computed(() =&gt; {
+  return price.value * quantity.value;
+});</code></pre>
+
+          <p>
+            Because both values are numbers, TypeScript knows
+            that the result is also a number.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Filtering typed objects
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const users = ref([
+  { id: 1, name: "Rahul", active: true },
+  { id: 2, name: "Priya", active: false },
+  { id: 3, name: "Arjun", active: true }
+]);
+
+const activeUsers = computed(() => {
+  return users.value.filter(
+    user => user.active
+  );
+});</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>interface User {
+  id: number;
+  name: string;
+  active: boolean;
+}
+
+const users =
+  ref&lt;User[]&gt;([
+    {
+      id: 1,
+      name: "Rahul",
+      active: true
+    },
+    {
+      id: 2,
+      name: "Priya",
+      active: false
+    },
+    {
+      id: 3,
+      name: "Arjun",
+      active: true
+    }
+  ]);
+
+const activeUsers =
+  computed&lt;User[]&gt;(() => {
+    return users.value.filter(
+      user => user.active
+    );
+  });</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What does TypeScript understand?
+          </h3>
+
+          <p>
+            TypeScript knows that:
+          </p>
+
+          <ul>
+
+            <li>
+              <code>users</code> contains User objects.
+            </li>
+
+            <li>
+              <code>user.active</code> is boolean.
+            </li>
+
+            <li>
+              <code>activeUsers</code> contains User objects.
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 8
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-8"
+    data-search="union types status loading success error discriminated union"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty medium">
+        INTERMEDIATE
+      </span>
+
+      <h2>
+        <span class="topic-number">8.</span>
+        Union Types
+      </h2>
+
+      <p>
+        Perfect for values that can only have a fixed set of states.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              Fixed UI status values
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const status = ref("loading");
+
+function setStatus(value) {
+  status.value = value;
+}
+
+setStatus("success");
+setStatus("error");
+setStatus("anything");</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>type Status =
+  | "loading"
+  | "success"
+  | "error";
+
+const status =
+  ref&lt;Status&gt;("loading");
+
+function setStatus(
+  value: Status
+): void {
+  status.value = value;
+}
+
+setStatus("success"); // ✅
+setStatus("error");   // ✅
+
+setStatus("anything"); // ❌</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Why is this useful?
+          </h3>
+
+          <p>
+            TypeScript prevents invalid states.
+          </p>
+
+          <pre><code>type Status =
+  | "loading"
+  | "success"
+  | "error";</code></pre>
+
+          <p>
+            A typo such as <code>"lodading"</code> is caught
+            immediately.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Discriminated union for API state
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const state = ref({
+  status: "loading"
+});
+
+if (state.value.status === "success") {
+  console.log(state.value.data);
+}
+
+if (state.value.status === "error") {
+  console.log(state.value.message);
+}</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>interface User {
+  id: number;
+  name: string;
+}
+
+type ApiState =
+  | {
+      status: "loading";
+    }
+  | {
+      status: "success";
+      data: User[];
+    }
+  | {
+      status: "error";
+      message: string;
+    };
+
+const state =
+  ref&lt;ApiState&gt;({
+    status: "loading"
+  });
+
+if (state.value.status === "success") {
+  console.log(state.value.data);
+}
+
+if (state.value.status === "error") {
+  console.log(state.value.message);
+}</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            This is extremely useful for API state
+          </h3>
+
+          <p>
+            The data property exists only when status is
+            <code>"success"</code>.
+          </p>
+
+          <p>
+            The message property exists only when status is
+            <code>"error"</code>.
+          </p>
+
+          <div class="important">
+
+            This prevents invalid combinations such as:
+
+            <br><br>
+
+            <code>
+              status: "error", data: users
+            </code>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 9
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-9"
+    data-search="api response fetch json user response server zod validation"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty hard">
+        ADVANCED
+      </span>
+
+      <h2>
+        <span class="topic-number">9.</span>
+        API Response Types
+      </h2>
+
+      <p>
+        One of the areas where TypeScript becomes extremely valuable
+        in real Vue applications.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              Basic typed API response
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const response =
+  await fetch("/api/users");
+
+const users =
+  await response.json();
+
+users.forEach(user => {
+  console.log(user.name);
+});</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+const response =
+  await fetch("/api/users");
+
+const users =
+  await response.json() as User[];
+
+users.forEach(user => {
+  console.log(user.name);
+});</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What does the interface give us?
+          </h3>
+
+          <ul>
+
+            <li>
+              <code>user.id</code> → number
+            </li>
+
+            <li>
+              <code>user.name</code> → string
+            </li>
+
+            <li>
+              <code>user.email</code> → string
+            </li>
+
+          </ul>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Typed API state with loading and error handling
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const users = ref([]);
+const loading = ref(false);
+const error = ref(null);
+
+async function loadUsers() {
+  loading.value = true;
+  error.value = null;
+
+  try {
+    const response =
+      await fetch("/api/users");
+
+    users.value =
+      await response.json();
+
+  } catch (err) {
+    error.value =
+      "Unable to load users";
+  } finally {
+    loading.value = false;
+  }
+}</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>import { ref } from "vue";
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+}
+
+const users =
+  ref&lt;User[]&gt;([]);
+
+const loading =
+  ref&lt;boolean&gt;(false);
+
+const error =
+  ref&lt;string | null&gt;(null);
+
+async function loadUsers(): Promise&lt;void&gt; {
+
+  loading.value = true;
+  error.value = null;
+
+  try {
+
+    const response =
+      await fetch("/api/users");
+
+    if (!response.ok) {
+      throw new Error(
+        "Request failed"
+      );
+    }
+
+    users.value =
+      await response.json() as User[];
+
+  } catch (err) {
+
+    error.value =
+      "Unable to load users";
+
+  } finally {
+
+    loading.value = false;
+
+  }
+}</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Important API lesson
+          </h3>
+
+          <p>
+            This:
+          </p>
+
+          <pre><code>response.json() as User[]</code></pre>
+
+          <p>
+            tells TypeScript what you expect the response to look like.
+          </p>
+
+          <div class="warning">
+
+            <strong>
+              Important:
+            </strong>
+
+            TypeScript does not validate the server response at runtime.
+
+            If the server sends incorrect data, the type assertion does
+            not automatically detect it.
+
+            Runtime validation requires a tool such as Zod when you need
+            that extra guarantee.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 10
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-10"
+    data-search="generics generic function T reusable firstItem api"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty hard">
+        ADVANCED
+      </span>
+
+      <h2>
+        <span class="topic-number">10.</span>
+        Generic Functions
+      </h2>
+
+      <p>
+        Generics allow you to create reusable type-safe functions.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              firstItem&lt;T&gt;()
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>function firstItem(items) {
+  return items[0];
+}
+
+const number =
+  firstItem([10, 20, 30]);
+
+const name =
+  firstItem([
+    "Rahul",
+    "Priya"
+  ]);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>function firstItem&lt;T&gt;(
+  items: T[]
+): T {
+  return items[0];
+}
+
+const number =
+  firstItem([10, 20, 30]);
+
+const name =
+  firstItem([
+    "Rahul",
+    "Priya"
+  ]);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What is T?
+          </h3>
+
+          <p>
+            Think of <code>T</code> as a placeholder for a type.
+          </p>
+
+          <pre><code>firstItem([10, 20, 30])
+
+T = number</code></pre>
+
+          <pre><code>firstItem(["Rahul", "Priya"])
+
+T = string</code></pre>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Generic API helper
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>async function fetchData(url) {
+
+  const response =
+    await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(
+      "Request failed"
+    );
+  }
+
+  return response.json();
+}
+
+const users =
+  await fetchData("/api/users");
+
+const products =
+  await fetchData("/api/products");</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>async function fetchData&lt;T&gt;(
+  url: string
+): Promise&lt;T&gt; {
+
+  const response =
+    await fetch(url);
+
+  if (!response.ok) {
+    throw new Error(
+      "Request failed"
+    );
+  }
+
+  return response.json() as Promise&lt;T&gt;;
+}
+
+interface User {
+  id: number;
+  name: string;
+}
+
+interface Product {
+  id: number;
+  title: string;
+  price: number;
+}
+
+const users =
+  await fetchData&lt;User[]&gt;(
+    "/api/users"
+  );
+
+const products =
+  await fetchData&lt;Product[]&gt;(
+    "/api/products"
+  );</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Why is this powerful?
+          </h3>
+
+          <p>
+            We write the API logic only once.
+          </p>
+
+          <p>
+            The caller decides what type should be returned:
+          </p>
+
+          <pre><code>fetchData&lt;User[]&gt;(...)
+
+fetchData&lt;Product[]&gt;(...)</code></pre>
+
+          <p>
+            This is one of the most important uses of generics
+            in real applications.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 11
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-11"
+    data-search="composable useList generic vue composable ref reusable useFetch"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty hard">
+        ADVANCED
+      </span>
+
+      <h2>
+        <span class="topic-number">11.</span>
+        Typed Vue Composables
+      </h2>
+
+      <p>
+        This combines Vue refs, interfaces, functions and generics.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              Generic list composable
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>import { ref } from "vue";
+
+export function useList() {
+
+  const items = ref([]);
+
+  function add(item) {
+    items.value.push(item);
+  }
+
+  return {
+    items,
+    add
+  };
+}</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>import { ref } from "vue";
+
+export function useList&lt;T&gt;() {
+
+  const items =
+    ref&lt;T[]&gt;([]);
+
+  function add(item: T): void {
+    items.value.push(item);
+  }
+
+  return {
+    items,
+    add
+  };
+}</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What does T do?
+          </h3>
+
+          <p>
+            The composable doesn't care what kind of items it
+            stores.
+          </p>
+
+          <p>
+            The caller decides the type.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Generic fetch composable
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>import {
+  ref
+} from "vue";
+
+export function useFetch(url) {
+
+  const data = ref(null);
+  const loading = ref(false);
+  const error = ref(null);
+
+  async function execute() {
+
+    loading.value = true;
+
+    try {
+
+      const response =
+        await fetch(url);
+
+      data.value =
+        await response.json();
+
+    } catch (err) {
+
+      error.value =
+        "Request failed";
+
+    } finally {
+
+      loading.value = false;
+
+    }
+  }
+
+  return {
+    data,
+    loading,
+    error,
+    execute
+  };
+}</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>import {
+  ref,
+  type Ref
+} from "vue";
+
+export function useFetch&lt;T&gt;(
+  url: string
+) {
+
+  const data =
+    ref&lt;T | null&gt;(null);
+
+  const loading =
+    ref&lt;boolean&gt;(false);
+
+  const error =
+    ref&lt;string | null&gt;(null);
+
+  async function execute(): Promise&lt;void&gt; {
+
+    loading.value = true;
+    error.value = null;
+
+    try {
+
+      const response =
+        await fetch(url);
+
+      if (!response.ok) {
+        throw new Error(
+          "Request failed"
+        );
+      }
+
+      data.value =
+        await response.json() as T;
+
+    } catch (err) {
+
+      error.value =
+        err instanceof Error
+          ? err.message
+          : "Unknown error";
+
+    } finally {
+
+      loading.value = false;
+
+    }
+  }
+
+  return {
+    data,
+    loading,
+    error,
+    execute
+  };
+}</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            Using the composable
+          </h3>
+
+          <pre><code>interface User {
+  id: number;
+  name: string;
+}
+
+const {
+  data,
+  loading,
+  error,
+  execute
+} = useFetch&lt;User[]&gt;(
+  "/api/users"
+);</code></pre>
+
+          <p>
+            Now <code>data</code> is known to contain
+            <code>User[] | null</code>.
+          </p>
+
+          <div class="important">
+
+            This is the kind of TypeScript pattern you will
+            frequently encounter in professional Vue projects.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       TOPIC 12
+  ======================================================== -->
+
+  <section
+    class="topic"
+    id="topic-12"
+    data-search="optional props optional property defaults withDefaults defineProps"
+  >
+
+    <div class="topic-header">
+
+      <span class="difficulty hard">
+        ADVANCED
+      </span>
+
+      <h2>
+        <span class="topic-number">12.</span>
+        Optional Props
+      </h2>
+
+      <p>
+        Useful when a component property is not always required.
+      </p>
+
+      <button class="collapse-btn" type="button">
+        Collapse Topic
+      </button>
+
+    </div>
+
+
+    <div class="example-content">
+
+
+      <!-- EASY -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title easy-label">
+              🟢 Example A — Easy
+            </div>
+
+            <div class="example-description">
+              Basic optional prop
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const props = defineProps({
+  name: {
+    type: String,
+    required: true
+  },
+
+  age: {
+    type: Number,
+    required: false
+  }
+});</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>interface Props {
+  name: string;
+  age?: number;
+}
+
+const props =
+  defineProps&lt;Props&gt;();</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What does ? mean?
+          </h3>
+
+          <pre><code>age?: number;</code></pre>
+
+          <p>
+            The <code>?</code> means the property is optional.
+          </p>
+
+          <p>
+            Both of these are valid:
+          </p>
+
+          <pre><code>&lt;UserCard name="Rahul" /&gt;
+
+&lt;UserCard
+  name="Rahul"
+  :age="25"
+/&gt;</code></pre>
+
+        </div>
+
+      </div>
+
+
+      <!-- COMPLEX -->
+
+      <div class="example">
+
+        <div class="example-header">
+
+          <div>
+
+            <div class="example-title complex-label">
+              🔴 Example B — Complex
+            </div>
+
+            <div class="example-description">
+              Optional props with defaults and union types
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="comparison">
+
+          <div class="code-column">
+
+            <div class="code-title js-title">
+              JavaScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>const props = defineProps({
+  title: {
+    type: String,
+    required: true
+  },
+
+  size: {
+    type: String,
+    default: "medium"
+  },
+
+  disabled: {
+    type: Boolean,
+    default: false
+  },
+
+  color: {
+    type: String,
+    default: "primary"
+  }
+});</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="code-column">
+
+            <div class="code-title ts-title">
+              TypeScript
+            </div>
+
+            <div class="code-wrapper">
+
+<pre><code>interface Props {
+  title: string;
+
+  size?:
+    | "small"
+    | "medium"
+    | "large";
+
+  disabled?: boolean;
+
+  color?:
+    | "primary"
+    | "secondary"
+    | "danger";
+}
+
+const props = withDefaults(
+  defineProps&lt;Props&gt;(),
+  {
+    size: "medium",
+    disabled: false,
+    color: "primary"
+  }
+);</code></pre>
+
+              <button class="copy-btn">
+                Copy
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div class="explanation">
+
+          <h3>
+            What did we gain?
+          </h3>
+
+          <ul>
+
+            <li>
+              <code>size</code> cannot be an arbitrary string.
+            </li>
+
+            <li>
+              <code>color</code> is restricted to known values.
+            </li>
+
+            <li>
+              <code>disabled</code> must be boolean.
+            </li>
+
+            <li>
+              Defaults are handled by <code>withDefaults()</code>.
+            </li>
+
+          </ul>
+
+          <div class="important">
+
+            This pattern is especially useful when building
+            reusable component libraries.
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =======================================================
+       CHEAT SHEET
+  ======================================================== -->
+
+  <section class="cheat-sheet">
+
+    <h2>
+      TypeScript + Vue Cheat Sheet
+    </h2>
+
+    <p>
+      These are the patterns you should eventually recognize
+      immediately when working in a Vue + TypeScript project.
+    </p>
+
+    <div class="cheat-grid">
+
+      <div class="cheat-card">
+
+        <strong>
+          Typed variable
+        </strong>
+
+        <code>
+          const age: number = 25;
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Function parameter
+        </strong>
+
+        <code>
+          function greet(name: string)
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Function return
+        </strong>
+
+        <code>
+          function save(): void
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Vue ref
+        </strong>
+
+        <code>
+          ref&lt;number&gt;(0)
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Interface
+        </strong>
+
+        <code>
+          interface User { ... }
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Array
+        </strong>
+
+        <code>
+          User[]
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Props
+        </strong>
+
+        <code>
+          defineProps&lt;Props&gt;()
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Events
+        </strong>
+
+        <code>
+          defineEmits&lt;...&gt;()
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Optional property
+        </strong>
+
+        <code>
+          age?: number
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Union
+        </strong>
+
+        <code>
+          "loading" | "success"
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Generic
+        </strong>
+
+        <code>
+          function get&lt;T&gt;()
+        </code>
+
+      </div>
+
+
+      <div class="cheat-card">
+
+        <strong>
+          Generic composable
+        </strong>
+
+        <code>
+          useFetch&lt;User[]&gt;()
+        </code>
+
+      </div>
+
+    </div>
+
+
+    <div class="important">
+
+      <strong>
+        The big picture:
+      </strong>
+
+      <br><br>
+
+      Vue manages the UI and application behavior.
+
+      <br>
+
+      TypeScript describes the data moving through the application.
+
+      <br><br>
+
+      <strong>
+        Parent → Props → Child → Events → Parent
+      </strong>
+
+    </div>
+
+  </section>
+
+
+  <!-- NO RESULTS -->
+
+  <section
+    class="no-results"
+    id="noResults"
+  >
+
+    <h2>
+      No topics found
+    </h2>
+
+    <p>
+      Try searching for something like
+      <strong>props</strong>,
+      <strong>ref</strong>,
+      <strong>generics</strong>,
+      or
+      <strong>API</strong>.
+    </p>
+
+  </section>
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer class="footer">
+
+  <p>
+    TypeScript + Vue.js Interactive Learning Guide
+  </p>
+
+  <p>
+    12 topics · 24 examples · JavaScript → TypeScript → Vue
+  </p>
+
+</footer>
+
+
+<!-- BACK TO TOP -->
+
+<button
+  class="back-top"
+  id="backTop"
+  type="button"
+  aria-label="Back to top"
+>
+  ↑
+</button>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+  /* =========================================================
+     ELEMENTS
+  ========================================================= */
+
+  const body =
+    document.body;
+
+  const themeToggle =
+    document.getElementById(
+      "themeToggle"
+    );
+
+  const searchBox =
+    document.getElementById(
+      "searchBox"
+    );
+
+  const clearSearch =
+    document.getElementById(
+      "clearSearch"
+    );
+
+  const expandAll =
+    document.getElementById(
+      "expandAll"
+    );
+
+  const collapseAll =
+    document.getElementById(
+      "collapseAll"
+    );
+
+  const noResults =
+    document.getElementById(
+      "noResults"
+    );
+
+  const progressFill =
+    document.getElementById(
+      "progressFill"
+    );
+
+  const progressText =
+    document.getElementById(
+      "progressText"
+    );
+
+  const backTop =
+    document.getElementById(
+      "backTop"
+    );
+
+
+  const topics =
+    Array.from(
+      document.querySelectorAll(
+        ".topic"
+      )
+    );
+
+
+  /* =========================================================
+     DARK MODE
+  ========================================================= */
+
+  const savedTheme =
+    localStorage.getItem(
+      "vue-ts-theme"
+    );
+
+  if (savedTheme === "dark") {
+
+    body.classList.add("dark");
+
+    themeToggle.textContent =
+      "☀️ Light Mode";
+
+  }
+
+
+  themeToggle.addEventListener(
+    "click",
+    function () {
+
+      body.classList.toggle(
+        "dark"
+      );
+
+      const isDark =
+        body.classList.contains(
+          "dark"
+        );
+
+      themeToggle.textContent =
+        isDark
+          ? "☀️ Light Mode"
+          : "🌙 Dark Mode";
+
+      localStorage.setItem(
+        "vue-ts-theme",
+        isDark
+          ? "dark"
+          : "light"
+      );
+
+    }
+  );
+
+
+  /* =========================================================
+     COLLAPSE TOPICS
+  ========================================================= */
+
+  topics.forEach(
+    function (topic) {
+
+      const button =
+        topic.querySelector(
+          ".collapse-btn"
+        );
+
+      button.addEventListener(
+        "click",
+        function () {
+
+          topic.classList.toggle(
+            "collapsed"
+          );
+
+          const collapsed =
+            topic.classList.contains(
+              "collapsed"
+            );
+
+          button.textContent =
+            collapsed
+              ? "Expand Topic"
+              : "Collapse Topic";
+
+          updateProgress();
+
+        }
+      );
+
+    }
+  );
+
+
+  /* =========================================================
+     EXPAND ALL
+  ========================================================= */
+
+  expandAll.addEventListener(
+    "click",
+    function () {
+
+      topics.forEach(
+        function (topic) {
+
+          topic.classList.remove(
+            "collapsed"
+          );
+
+          const button =
+            topic.querySelector(
+              ".collapse-btn"
+            );
+
+          button.textContent =
+            "Collapse Topic";
+
+        }
+      );
+
+      updateProgress();
+
+    }
+  );
+
+
+  /* =========================================================
+     COLLAPSE ALL
+  ========================================================= */
+
+  collapseAll.addEventListener(
+    "click",
+    function () {
+
+      topics.forEach(
+        function (topic) {
+
+          topic.classList.add(
+            "collapsed"
+          );
+
+          const button =
+            topic.querySelector(
+              ".collapse-btn"
+            );
+
+          button.textContent =
+            "Expand Topic";
+
+        }
+      );
+
+      updateProgress();
+
+    }
+  );
+
+
+  /* =========================================================
+     COPY BUTTONS
+  ========================================================= */
+
+  document
+    .querySelectorAll(".copy-btn")
+    .forEach(
+      function (button) {
+
+        button.addEventListener(
+          "click",
+          async function () {
+
+            const code =
+              button
+                .parentElement
+                .querySelector("code")
+                .innerText;
+
+            try {
+
+              await navigator.clipboard.writeText(
+                code
+              );
+
+              button.textContent =
+                "Copied!";
+
+              button.classList.add(
+                "copied"
+              );
+
+              setTimeout(
+                function () {
+
+                  button.textContent =
+                    "Copy";
+
+                  button.classList.remove(
+                    "copied"
+                  );
+
+                },
+                1500
+              );
+
+            } catch (error) {
+
+              button.textContent =
+                "Failed";
+
+              setTimeout(
+                function () {
+
+                  button.textContent =
+                    "Copy";
+
+                },
+                1500
+              );
+
+            }
+
+          }
+        );
+
+      }
+    );
+
+
+  /* =========================================================
+     SEARCH
+  ========================================================= */
+
+  function performSearch() {
+
+    const query =
+      searchBox.value
+        .trim()
+        .toLowerCase();
+
+    let visibleCount = 0;
+
+    topics.forEach(
+      function (topic) {
+
+        const searchableText =
+          (
+            topic.dataset.search +
+            " " +
+            topic.innerText
+          ).toLowerCase();
+
+        const matches =
+          searchableText.includes(
+            query
+          );
+
+        if (matches) {
+
+          topic.classList.remove(
+            "hidden"
+          );
+
+          visibleCount++;
+
+        } else {
+
+          topic.classList.add(
+            "hidden"
+          );
+
+        }
+
+      }
+    );
+
+
+    if (
+      query &&
+      visibleCount === 0
+    ) {
+
+      noResults.classList.add(
+        "show"
+      );
+
+    } else {
+
+      noResults.classList.remove(
+        "show"
+      );
+
+    }
+
+  }
+
+
+  searchBox.addEventListener(
+    "input",
+    performSearch
+  );
+
+
+  clearSearch.addEventListener(
+    "click",
+    function () {
+
+      searchBox.value = "";
+
+      topics.forEach(
+        function (topic) {
+
+          topic.classList.remove(
+            "hidden"
+          );
+
+        }
+      );
+
+      noResults.classList.remove(
+        "show"
+      );
+
+      searchBox.focus();
+
+    }
+  );
+
+
+  /* =========================================================
+     PROGRESS
+  ========================================================= */
+
+  function updateProgress() {
+
+    const completed =
+      topics.filter(
+        function (topic) {
+
+          return topic.classList.contains(
+            "collapsed"
+          );
+
+        }
+      ).length;
+
+
+    /*
+     * In this guide, collapsing a topic means
+     * the learner has reviewed that topic.
+     */
+
+    const percentage =
+      (completed / topics.length) * 100;
+
+    progressFill.style.width =
+      percentage + "%";
+
+    progressText.textContent =
+      completed +
+      " / " +
+      topics.length +
+      " topics reviewed";
+
+  }
+
+
+  /*
+   * Alternative interaction:
+   * Double-click a topic header to mark it as reviewed.
+   */
+
+  topics.forEach(
+    function (topic) {
+
+      const header =
+        topic.querySelector(
+          ".topic-header"
+        );
+
+      header.addEventListener(
+        "dblclick",
+        function () {
+
+          topic.classList.toggle(
+            "collapsed"
+          );
+
+          const button =
+            topic.querySelector(
+              ".collapse-btn"
+            );
+
+          const collapsed =
+            topic.classList.contains(
+              "collapsed"
+            );
+
+          button.textContent =
+            collapsed
+              ? "Expand Topic"
+              : "Collapse Topic";
+
+          updateProgress();
+
+        }
+      );
+
+    }
+  );
+
+
+  /* =========================================================
+     BACK TO TOP
+  ========================================================= */
+
+  window.addEventListener(
+    "scroll",
+    function () {
+
+      if (
+        window.scrollY > 500
+      ) {
+
+        backTop.classList.add(
+          "visible"
+        );
+
+      } else {
+
+        backTop.classList.remove(
+          "visible"
+        );
+
+      }
+
+    }
+  );
+
+
+  backTop.addEventListener(
+    "click",
+    function () {
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
+
+    }
+  );
+
+
+  /* =========================================================
+     KEYBOARD SHORTCUT
+  ========================================================= */
+
+  document.addEventListener(
+    "keydown",
+    function (event) {
+
+      /*
+       * Ctrl/Cmd + K focuses search.
+       */
+
+      if (
+        (event.ctrlKey ||
+          event.metaKey) &&
+        event.key.toLowerCase() === "k"
+      ) {
+
+        event.preventDefault();
+
+        searchBox.focus();
+
+      }
+
+      /*
+       * Escape clears search.
+       */
+
+      if (
+        event.key === "Escape" &&
+        document.activeElement === searchBox
+      ) {
+
+        searchBox.value = "";
+
+        performSearch();
+
+        searchBox.blur();
+
+      }
+
+    }
+  );
+
+
+  /* =========================================================
+     INITIAL STATE
+  ========================================================= */
+
+  updateProgress();
+
+</script>
+
+</body>
+</html>
